@@ -1,0 +1,7 @@
+---
+const { entry } = Astro.props;
+---
+<a class="vid-card" data-area={entry.area} href={`/webinars/${entry.slug}`}>
+  <img src={entry.img} alt={entry.title} loading="lazy" />
+  <small>{entry.area} · {entry.year}</small><h3>{entry.title}</h3>
+</a>
