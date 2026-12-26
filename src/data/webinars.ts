@@ -1,3 +1,10 @@
+export const sessions = [
+  { slug: 'radiology-2024', title: 'Radiology Value', year: 2024, area: 'Radiology',
+    img: '/img/radiology-2024.webp', video: 'https://youtube.com',
+    note: 'Core clinical benefits across imaging departments.' },
+];
+
+/*
 export type WebinarCategory =
   | 'Radiology'
   | 'Liver & GI'
@@ -113,7 +120,7 @@ export const webinars: Webinar[] = [
 export const categories: ('All' | WebinarCategory)[] = [
   'All',
   'Radiology',
-  'Liver & GI',
+  'Liver & GI', */
   'Echocardiography',
   'Vascular',
 ];
