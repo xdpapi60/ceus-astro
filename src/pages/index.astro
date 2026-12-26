@@ -1,3 +1,11 @@
+---
+import WebinarCard from '../../components/WebinarCard.astro';
+import { sessions } from '../../data/webinars';
+const areas = ['All', 'Liver', 'Cardiology', 'Radiology', 'GI', 'Vascular'];
+---
+<main>{areas.map((a) => <button data-pick={a}>{a}</button>)}{sessions.map((s) => <WebinarCard entry={s} />)}</main>
+
+
 /* ---
 import linkedin from '@fortawesome/fontawesome-free/svgs/brands/linkedin.svg?raw';
 import youtube from '@fortawesome/fontawesome-free/svgs/brands/youtube.svg?raw';
