@@ -1,0 +1,59 @@
+
+/* Shared */
+.hx{display:grid;color:#fff;background:#061126;padding-top:4.5rem}
+.hx h1{font-size:clamp(1.95rem,3.6vw,3.4rem);line-height:1.12;margin:0 0 1rem;max-width:none}
+.hx h1 em{display:block;font-style:normal;color:#9cc4ff}
+.hx p{margin:0 0 1.25rem}.hx .hx-tag{font:500 .85rem 'IBM Plex Mono',monospace;color:#9cc4ff;margin-bottom:.75rem}
+.hx-sub{color:#c9d6ee;max-width:34rem;font-size:1.05rem;line-height:1.6}
+.hx-cta{display:flex;flex-wrap:wrap;gap:.75rem}.hx-cta .btn{margin:0}
+.hx figure{margin:0;position:relative;aspect-ratio:auto;filter:none;min-width:0}
+.hx picture,.hx img{display:block;width:100%;height:100%}.hx img{object-fit:cover;object-position:70% 25%}
+.hx figcaption{position:absolute;z-index:2;right:.75rem;bottom:.75rem;padding:.25rem .75rem;border-radius:99px;background:#061126cc;font:500 .75rem 'IBM Plex Mono',monospace}
+.hx dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:1.5rem max(1.25rem,calc(50% - 37rem));border-top:1px solid #a9c6f533}
+.hx dt{font:500 1.7rem 'IBM Plex Mono',monospace;color:#9cc4ff}.hx dd{margin:0;font-size:.85rem;color:#c9d6ee}
+/* A: split screen, photo untouched by overlays */
+.hx[data-v=a]{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);background:radial-gradient(ellipse at 0 30%,#1a438f,transparent 55%),#061126}
+.hx[data-v=a] .hx-copy{align-self:center;padding:3rem 2.5rem 3rem max(1.25rem,calc(50vw - 37rem))}
+.hx[data-v=a] figure{min-height:36rem;height:calc(100vh - 11rem);max-height:48rem}
+.hx[data-v=a] figure picture{position:absolute;inset:0}
+.hx[data-v=a] dl{grid-column:1/-1}
+/* B: immersive, full-bleed photo */
+.hx[data-v=b]{grid-template:"m" minmax(36rem,calc(100vh - 11rem)) "s" auto;padding-top:0}
+.hx[data-v=b] figure,.hx[data-v=b] .hx-copy{grid-area:m}
+.hx[data-v=b] figure picture{position:absolute;inset:0}
+.hx[data-v=b] figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#061126f5 25%,#061126b3 42%,#06112600 62%)}
+.hx[data-v=b] .hx-copy{z-index:1;align-self:center;width:min(100%,38rem);margin-left:max(0px,calc(50% - 37rem));padding:5rem 1.25rem 2rem}
+.hx[data-v=b] dl{grid-area:s}
+/* C: centred headline, framed panorama */
+.hx[data-v=c]{background:url(/img/wave.svg) center bottom/max(100%,1100px) no-repeat,radial-gradient(ellipse at 50% 0,#1d4a9c,transparent 60%),#061126;padding-top:7rem}
+.hx[data-v=c] .hx-copy{text-align:center;justify-self:center;max-width:60rem;padding:0 1.25rem}
+.hx[data-v=c] .hx-sub{margin-inline:auto;max-width:46rem}.hx[data-v=c] .hx-cta{justify-content:center}
+.hx[data-v=c] figure{margin:2.5rem max(1.25rem,calc(50% - 37rem)) 1.5rem;height:30rem;border-radius:18px;overflow:hidden;border:1px solid #a9c6f54d;box-shadow:0 40px 80px -30px #000}
+.hx[data-v=c] img{object-position:50% 30%}
+.hx[data-v=c] dl{border:0;text-align:center}
+/* Tablet and phone: message first or together with the photo */
+@media(max-width:60rem){
+.hx[data-v=a],.hx[data-v=c]{grid-template-columns:minmax(0,1fr);padding-top:5rem}
+.hx[data-v=a] .hx-copy,.hx[data-v=c] .hx-copy{padding:1.5rem 1.25rem}
+.hx[data-v=a] figure,.hx[data-v=c] figure{height:auto;min-height:0;max-height:none;aspect-ratio:4/3;margin:0 1.25rem 1.25rem;border-radius:14px;overflow:hidden}
+.hx[data-v=b]{grid-template:"f" auto "m" auto "s" auto}
+.hx[data-v=b] figure{grid-area:f;height:42svh;min-height:16rem}
+.hx[data-v=b] figure::after{background:linear-gradient(#06112600 55%,#061126)}
+.hx[data-v=b] figcaption{top:5rem;bottom:auto}
+.hx[data-v=b] .hx-copy{grid-area:m;width:auto;margin:-2.5rem 0 0;padding:0 1.25rem 1.5rem}
+.hx[data-v=b] h1{font-size:clamp(1.7rem,6.5vw,3rem)}
+.hx[data-v=b] .hx-tag{display:none}
+}
+@media(max-width:40rem){.hx dl{grid-template-columns:repeat(2,minmax(0,1fr))}.hx-cta .btn{flex:1 1 100%;text-align:center}.hx[data-v=b] .hx-cta .btn{flex:1 1 auto}.hx-sub{font-size:1rem}}
+/* Show the photo unshaped and tighten desktop type */
+.hx figure img{clip-path:none}
+.hx figure::after{content:none}
+.hx[data-v=b] figure::after{content:""}
+@media(min-width:60.01rem){
+.hx[data-v=a]{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.hx[data-v=a] h1,.hx[data-v=b] h1{font-size:clamp(2.1rem,2.9vw,2.9rem)}
+.hx[data-v=c] .hx-copy{max-width:74rem}
+.hx[data-v=c] h1{font-size:clamp(2rem,2.8vw,2.7rem)}
+.hx[data-v=c] figure{height:clamp(22rem,52vh,34rem);margin-top:1.75rem}
+}
+.hx[data-v=b] figure::after{width:auto;height:auto}

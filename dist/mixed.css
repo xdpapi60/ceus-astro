@@ -1,0 +1,22 @@
+html:root:not(#_):not(#__) main>section:not(.hero){position:relative}
+html:root:not(#_):not(#__) main>section.tint:not(#services){background:url(/img/bubbles-light.svg),radial-gradient(ellipse at 50% 0,#dbe7ff,transparent 70%),#f4f8ff}
+html:root:not(#_):not(#__) main>section#about,html:root:not(#_):not(#__) main>section.grid{background:url(/img/net-light.svg) right top/min(100%,1200px) no-repeat,#fff}
+html:root:not(#_):not(#__) main>section#solution{background:url(/img/wave-light.svg) center bottom/max(100%,1100px) no-repeat,linear-gradient(#eaf1ff,#f8faff)}
+html:root:not(#_):not(#__) main>section#who{background:url(/img/sector-light.svg) top right/900px no-repeat,#fff}
+html:root:not(#_):not(#__) main>section#who+section,html:root:not(#_):not(#__) main>section.top+section{background:url(/img/bubbles-light.svg),linear-gradient(#f4f8ff,#eaf1ff)}
+html:root:not(#_):not(#__) main>section#problem,html:root:not(#_):not(#__) main>section#services,html:root:not(#_):not(#__) main>section#contact,html:root:not(#_):not(#__) main>section.claim,html:root:not(#_):not(#__) main>section.top,html:root:not(#_):not(#__) main>section.cta{color:#eef4ff}
+html:root:not(#_):not(#__) main>section#problem{background:url(/img/net.svg) right top/min(100%,1300px) no-repeat,url(/img/sector.svg) top center/900px no-repeat,radial-gradient(ellipse at 50% 0,#1a438f,transparent 65%),#07142b}
+html:root:not(#_):not(#__) main>section#services{background:url(/img/net.svg) left bottom/min(100%,1300px) no-repeat,url(/img/bubbles.svg),radial-gradient(ellipse at 90% 10%,#1a438f,transparent 60%),#07142b}
+html:root:not(#_):not(#__) main>section.claim,html:root:not(#_):not(#__) main>section.top{background:url(/img/beam.svg) center right/cover no-repeat,radial-gradient(ellipse at 20% 50%,#12306b,transparent 70%),#061126}
+html:root:not(#_):not(#__) main>section#contact,html:root:not(#_):not(#__) main>section.cta{background:url(/img/wave.svg) center bottom/max(100%,1100px) no-repeat,radial-gradient(ellipse at 85% 0,#1a438f,transparent 60%),#07142b}
+html:root:not(#_):not(#__) main>section#problem p,html:root:not(#_):not(#__) main>section#services p,html:root:not(#_):not(#__) main>section#contact p,html:root:not(#_):not(#__) main>section.claim p,html:root:not(#_):not(#__) main>section.top p,html:root:not(#_):not(#__) main>section.cta p,html:root:not(#_):not(#__) main>section#problem small,html:root:not(#_):not(#__) main>section#services small,html:root:not(#_):not(#__) main>section#contact small,html:root:not(#_):not(#__) main>section.claim small,html:root:not(#_):not(#__) main>section.top small,html:root:not(#_):not(#__) main>section.cta small{color:#c3d1ec}
+html:root:not(#_):not(#__) main>section#problem i,html:root:not(#_):not(#__) main>section#services i,html:root:not(#_):not(#__) main>section#contact i,html:root:not(#_):not(#__) main>section.claim i,html:root:not(#_):not(#__) main>section.top i,html:root:not(#_):not(#__) main>section.cta i,html:root:not(#_):not(#__) main>section#problem .eyebrow,html:root:not(#_):not(#__) main>section#services .eyebrow,html:root:not(#_):not(#__) main>section#contact .eyebrow,html:root:not(#_):not(#__) main>section.claim .eyebrow,html:root:not(#_):not(#__) main>section.top .eyebrow,html:root:not(#_):not(#__) main>section.cta .eyebrow{color:#8fb8ff}
+html:root:not(#_):not(#__) main>section#problem li,html:root:not(#_):not(#__) main>section#services ul{background:linear-gradient(160deg,#1a3566cc,#0b1a38e6);color:#eef4ff;border-color:#a9c6f533;backdrop-filter:blur(10px)}
+html:root:not(#_):not(#__) main>section#problem li{border-top:2px solid #5b8cff}
+html:root:not(#_):not(#__) main>section#services li{border-color:#a9c6f526}
+html:root:not(#_):not(#__) main>section#problem li::before{color:#8fb8ff}
+html:root:not(#_):not(#__) main>section#contact .card p,html:root:not(#_):not(#__) main>section#contact .card{color:#07142b}
+html:root:not(#_):not(#__) footer{background:url(/img/bubbles.svg),#050f22}
+@media(min-width:60.01rem){html:root:not(#_):not(#__) body>header{margin:.75rem max(.75rem,calc(50% - 39rem)) 0;left:0;right:0;padding-inline:1.5rem;border:1px solid #a9c6f533;border-radius:16px;background:#0a1730d9;backdrop-filter:blur(18px)}
+}
+html:root:not(#_):not(#__) .hero figure::before{content:"";position:absolute;left:0;bottom:0;width:58%;height:70%;z-index:1;background:url(/img/wave.svg) left bottom/cover no-repeat;opacity:.55;pointer-events:none}
