@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap');
+body,body *{font-family:'Manrope',sans-serif!important}
+/* Bigger logo */
+html:root:not(#_):not(#__):not(#___) body>header img{width:170px;height:auto;display:block}
+html:root:not(#_):not(#__):not(#___) footer img{width:170px;height:auto}
+html:root:not(#_):not(#__):not(#___) body>header{padding-block:.6rem}
+@media(max-width:60rem){html:root:not(#_):not(#__):not(#___) body>header img{width:140px}
+}
+/* One artwork per section, quiet sections between */
+html:root:not(#_):not(#__):not(#___) main>section.tint:not(#services){background:linear-gradient(#eef4ff,#fff)}
+html:root:not(#_):not(#__):not(#___) main>section#problem{background:url(/img/net.svg) right top/min(100%,1300px) no-repeat,radial-gradient(ellipse at 50% 0,#1a438f,transparent 65%),#07142b}
+html:root:not(#_):not(#__):not(#___) main>section#about{background:url(/img/sector-light.svg) top right/800px no-repeat,#fff}
+html:root:not(#_):not(#__):not(#___) main>section.grid{background:#fff;border-top:0}
+html:root:not(#_):not(#__):not(#___) main>section#services{background:url(/img/bubbles.svg),radial-gradient(ellipse at 90% 10%,#1a438f,transparent 60%),#07142b}
+html:root:not(#_):not(#__):not(#___) main>section#who{background:#fff}
+html:root:not(#_):not(#__):not(#___) main>section#who+section,html:root:not(#_):not(#__):not(#___) main>section.top+section{background:linear-gradient(#f4f8ff,#eaf1ff)}
+html:root:not(#_):not(#__):not(#___) main>section#contact,html:root:not(#_):not(#__):not(#___) main>section.cta{background:url(/img/ripple.svg) right bottom/min(100%,1100px) no-repeat,radial-gradient(ellipse at 15% 0,#1a438f,transparent 55%),#07142b}
+html:root:not(#_):not(#__):not(#___) footer{background:#050f22}
+
+/* Equal logo tiles */
+html:root:not(#_):not(#__):not(#___) .logos{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.75rem}
+html:root:not(#_):not(#__):not(#___) .logos span{display:grid;place-items:center;height:5rem;padding:1rem}
+html:root:not(#_):not(#__):not(#___) .logos img{width:100%;height:2.25rem;object-fit:contain}
+@media(max-width:60rem){html:root:not(#_):not(#__):not(#___) .logos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:40rem){html:root:not(#_):not(#__):not(#___) .logos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Hero fills the first screen */
+@media(min-width:60.01rem){html:root:not(#_):not(#__):not(#___) .hx[data-v=b]{min-height:100vh;min-height:100svh;grid-template-rows:minmax(34rem,1fr) auto}}
+/* Smaller service titles */
+html:root:not(#_):not(#__):not(#___) #services li h3{font-size:clamp(1.05rem,1.4vw,1.25rem)}
+html:root:not(#_):not(#__):not(#___) #services li{padding-block:.75rem}
+
+/* Logos scale with the window */
+html:root:not(#_):not(#__):not(#___) .logos span{padding:.75rem;min-width:0}
+html:root:not(#_):not(#__):not(#___) .logos img{height:clamp(1.5rem,2.6vw,2.25rem);max-width:100%}
+html:root:not(#_):not(#__):not(#___) .logos .samsung img{width:90%;height:clamp(1rem,1.6vw,1.35rem)}
+html:root:not(#_):not(#__):not(#___) .logos .siemens img{height:clamp(2.1rem,3.4vw,3rem)}
+/* Centre any short last row, and match Samsung's weight to the grey logos */
+html:root:not(#_):not(#__):not(#___) .logos{display:flex;flex-wrap:wrap;justify-content:center}
+html:root:not(#_):not(#__):not(#___) .logos span{flex:0 0 calc((100% - 4.5rem)/7)}
+html:root:not(#_):not(#__):not(#___) .logos .samsung img{opacity:.7}
+@media(max-width:60rem){html:root:not(#_):not(#__):not(#___) .logos span{flex-basis:calc((100% - 2.25rem)/4)}}
+@media(max-width:40rem){html:root:not(#_):not(#__):not(#___) .logos span{flex-basis:calc((100% - .75rem)/2)}}
+/* Each logo sized by eye; all scale with the window */
+html:root:not(#_):not(#__):not(#___) .logos .canon img{width:100%;height:clamp(1.4rem,2.3vw,2rem)}
+html:root:not(#_):not(#__):not(#___) .logos .esaote img{height:clamp(1.5rem,2.4vw,2.1rem)}
+html:root:not(#_):not(#__):not(#___) .logos .ge img{height:clamp(2.6rem,4.2vw,3.5rem)}
+html:root:not(#_):not(#__):not(#___) .logos .mindray img{width:92%;height:clamp(1.2rem,1.9vw,1.7rem)}
+html:root:not(#_):not(#__):not(#___) .logos .philips img{width:88%;height:clamp(1rem,1.6vw,1.4rem)}
+html:root:not(#_):not(#__):not(#___) .logos img{filter:grayscale(1)}
+html:root:not(#_):not(#__):not(#___) .logos .canon img{height:clamp(1.7rem,2.8vw,2.4rem);opacity:.75}
+html:root:not(#_):not(#__):not(#___) .logos .ge img{width:100%;height:clamp(1.3rem,2.2vw,1.9rem)}

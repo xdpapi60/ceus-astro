@@ -1,15 +1,10 @@
 ---
-import WebinarCard from '../../components/WebinarCard.astro';
-import { sessions } from '../../data/webinars';
-const areas = ['All', 'Liver', 'Cardiology', 'Radiology', 'GI', 'Vascular'];
----
-<main>{areas.map((a) => <button data-pick={a}>{a}</button>)}{sessions.map((s) => <WebinarCard entry={s} />)}</main>
-
-
-/* ---
+import {existsSync} from 'node:fs';
+// Official logo in public/img/logos/ wins; otherwise the old one, trimmed of empty margins
+const logoSrc=(n)=>{const k=n.toLowerCase();for(const e of ['svg','png','webp'])if(existsSync(`public/img/logos/${k}.${e}`))return `/img/logos/${k}.${e}`;return `/img/logos-trim/${k}.png`};
 import linkedin from '@fortawesome/fontawesome-free/svgs/brands/linkedin.svg?raw';
 import youtube from '@fortawesome/fontawesome-free/svgs/brands/youtube.svg?raw';
-const nav=[['Services','#services'],['Who We Help','#who'],['About','#about'],['Webinars', '/webinars'],['Contact','#contact']];
+const nav=[['Services','#services'],['Who We Help','#who'],['About','#about'],['Webinars','/webinars/'],['Contact','#contact']];
 const problems=['Bubble destruction from incorrect MI* settings','Poor late-phase enhancement','Inconsistent arterial phase timing','Reduced enhancement duration in LVO**'];
 const steps=[['Learn','Understand CEUS principles and bubble behavior.'],['Optimize','Fine-tune scanner settings, contrast administration and protocols.'],['Perform','Apply everything during real patient examinations.'],['Standardize','Create reproducible protocols across your department.'],['Improve','Continue with case review, troubleshooting and remote coaching.']];
 const strengths=[['Experience','More than 25 years working across ultrasound, CEUS, contrast media and clinical applications.'],['Hands-on','Training and coaching can take place during real clinical examinations.'],['Practical','We focus on what clinicians need to do differently — not simply what they need to know.'],['Multi-vendor','Experience across multiple ultrasound platforms and system architectures.'],['Clinical & technical','We connect ultrasound technology, microbubble behavior, imaging settings and clinical decision-making.'],['Beyond the platform','Our objective is to improve CEUS performance based on the clinical need — not simply to promote a particular system.']];
@@ -33,23 +28,25 @@ const logo='/img/Jun-2022-White-Rubik-regular-light.svg';
 <meta property="og:image" content="https://ceusconsulting.com/img/Contrast-Ultrasound-Coaching.jpg">
 <link rel="icon" href="/img/A2_navy_square.ico">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-</head><body>
+<link rel="stylesheet" href="/mixed.css"><link rel="stylesheet" href="/hero.css"><link rel="stylesheet" href="/tweaks.css"></head><body>
 <header><a href="#top"><img src={logo} alt="CEUS Consulting" width="100"></a>
 <nav>{nav.map(([t,h])=><a href={h}>{t}</a>)}</nav><a class="btn head" href="#contact">Book a CEUS Visit</a><details class="menu"><summary>Menu</summary><div>{nav.map(([t,h])=><a href={h}>{t}</a>)}</div></details></header>
 <main id="top">
-<section class="hero"><div><p class="tag">Live on-site CEUS coaching</p>
-<h1>Better contrast-enhanced ultrasound <em>on your scanners, with your patients</em></h1>
-<p>We come to your department, coach your team during real patient examinations, and fine-tune contrast settings, contrast protocols and imaging technique — multi-vendor and hands-on</p>
-<div><a class="btn" href="#contact">Book a CEUS Visit</a> <a class="btn line" href="#solution">See how on-site coaching works</a></div><small>Independent CEUS coaching</small></div>
-<figure><img src="/img/CEUS-expert-coaching-a-team-of-radiologists.webp" alt="CEUS expert coaching clinicians during an examination"><span class="place">Lithuania - 2007</span></figure>
-<dl>{stats.map(([n,l])=><div><dt>{n}</dt><dd>{l}</dd></div>)}</dl></section>
+<div class="hx" data-v="b">
+<div class="hx-copy"><p class="hx-tag">Live on-site CEUS coaching</p>
+<h1>Get more from contrast-enhanced ultrasound <em>with hands-on coaching in your department</em></h1>
+<p class="hx-sub">We help clinical teams optimize scanner settings, protocols and technique during real patient examinations, and support manufacturers and contrast media organizations with CEUS training. Independent and multi-vendor.</p>
+<div class="hx-cta"><a class="btn" href="#contact">Book a CEUS Visit</a><a class="btn line" href="#solution">See how it works</a></div></div>
+<figure><picture><source media="(max-width:60rem)" srcset="/img/hero-tall.webp"><img src="/img/hero-wide.webp" alt="CEUS coaching with a clinical team at the scanner" fetchpriority="high"></picture><figcaption>Lithuania - 2001</figcaption></figure>
+<dl>{stats.map(([n,l])=><div><dt>{n}</dt><dd>{l}</dd></div>)}</dl></div>
+<script is:inline>{const v=new URLSearchParams(location.search).get('hero');if(['a','b','c'].includes(v))document.querySelector('.hx').dataset.v=v}</script>
 
 <section class="tint center"><h2>Multi-vendor <i>CEUS expertise</i></h2><p>We are not tied to one ultrasound manufacturer. We understand how CEUS behaves across different platforms and can optimize the system you actually use.</p>
-<div class="logos">{logos.map(n=><span><img src={`/img/${n==='Samsung'?'Samsung_old_logo_before_year_2015.svg-1920x638.webp':n+'-1920x1085.png'}`} alt={n}></span>)}</div>
+<div class="logos">{logos.map(n=><span class={n.toLowerCase()}><img src={logoSrc(n)} alt={n}></span>)}</div>
 <small>Trademarks belong to their respective owners. CEUS Consulting is independent.</small>
 <h3>Don't see your system? Ask us.</h3><a class="btn" href="#contact">Talk to a CEUS Expert →</a></section>
 
-<section id="problem"><div class="ph"><div><p class="eyebrow">The problem</p><h2>Knowing CEUS is not the same as <i>performing CEUS</i></h2></div><p>Your CEUS system may be capable of more than your current examinations show.</p></div>
+<section id="problem"><div class="ph"><div><p class="eyebrow">The problem</p><h2>Fading bubbles and missed phases? <i>We fix them at your scanner</i></h2></div><p>Your CEUS system may be capable of more than your current examinations show.</p></div>
 <h3 class="lead">Common problems include</h3>
 <ol>{problems.map(p=><li>{p}</li>)}</ol>
 <div class="result"><b>The result?</b><p>Inconsistent image quality, underused CEUS capabilities and missed diagnostic opportunities.</p></div>
@@ -299,4 +296,3 @@ input,select,textarea{background:var(--mist)}
 #about .stack .card{width:100%;margin:1.25rem 0 0}
 #about .shine .place{left:auto;right:.75rem;bottom:.75rem}
 </style>
-*/
