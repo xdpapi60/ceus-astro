@@ -5,7 +5,7 @@
   "scripts": {
     "assets": "node scripts/fetch-images.mjs",
     "dev": "npm run assets && astro dev",
-    "build": "npm run assets && astro build",
+    "build": "astro build",
     "preview": "astro preview"
   },
   "dependencies": {
